@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import CustomerHeader from '../components/CustomerHeader';
-import ProductPlaceholder from '../components/ProductPlaceholder';
+import ProductImage from '../components/ProductImage';
 import { formatEGP, validateQuantity } from '../utils/validation';
 
 export default function CartPage({
@@ -124,9 +124,9 @@ export default function CartPage({
                   <div key={item.productId} className="p-5 sm:p-6">
                     <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
                       <div className="flex items-center gap-4">
-                        <ProductPlaceholder
-                          image={item.product.image}
-                          category={item.product.category}
+                        <ProductImage
+                          src={item.product.image}
+                          alt={item.product.name}
                           size="sm"
                         />
                         <div>

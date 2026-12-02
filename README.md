@@ -23,10 +23,14 @@ All demo accounts use password `12345`:
 ## Folder Structure
 
 ```text
+public/
+└── images/
+    └── products/
+        └── ... (44 product photos + fallback.jpg)
 src/
 ├── components/
 │   ├── CustomerHeader.jsx
-│   └── ProductPlaceholder.jsx
+│   └── ProductImage.jsx
 ├── data/
 │   └── mockData.js
 ├── pages/

@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom';
 export default function CustomerHeader({ cartCount }) {
   return (
     <header className="sticky top-0 z-10 border-b border-slate-200 bg-white/95 backdrop-blur">
-      <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-4 sm:px-6">
+      <div className="mx-auto flex max-w-7xl items-center justify-between px-4 py-4 sm:px-6">
         <Link
           to="/catalog"
           className="flex items-center gap-2 text-lg font-bold tracking-tight text-slate-900"

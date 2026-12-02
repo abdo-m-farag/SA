@@ -1,5 +1,5 @@
 import { useRef, useState } from 'react';
-import ProductPlaceholder from '../components/ProductPlaceholder';
+import ProductImage, { FALLBACK_PRODUCT_IMAGE } from '../components/ProductImage';
 import { CATEGORIES } from '../data/mockData';
 import { formatEGP } from '../utils/validation';
 
@@ -8,7 +8,7 @@ const EMPTY_FORM = {
   category: CATEGORIES[0],
   price: '',
   description: '',
-  image: '🏋️',
+  image: FALLBACK_PRODUCT_IMAGE,
   stock: '',
 };
 
@@ -224,9 +224,9 @@ export default function AdminPage({
                       }`}
                     >
                       <div className="flex items-center gap-3.5">
-                        <ProductPlaceholder
-                          image={product.image}
-                          category={product.category}
+                        <ProductImage
+                          src={product.image}
+                          alt={product.name}
                           size="sm"
                         />
                         <div>
@@ -348,12 +348,13 @@ export default function AdminPage({
 
                 <div>
                   <label htmlFor="prod-image" className="mb-1 block text-sm font-medium text-slate-700">
-                    Image (emoji or placeholder icon)
+                    Image Path
                   </label>
                   <input
                     id="prod-image"
                     type="text"
                     value={form.image}
+                    placeholder="/images/products/whey-protein-chocolate.jpg"
                     onChange={(e) => {
                       setForm((prev) => ({ ...prev, image: e.target.value }));
                       if (formError) setFormError('');

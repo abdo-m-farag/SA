@@ -1,7 +1,7 @@
 import { useRef, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import CustomerHeader from '../components/CustomerHeader';
-import ProductPlaceholder from '../components/ProductPlaceholder';
+import ProductImage from '../components/ProductImage';
 import { formatEGP, validateQuantity } from '../utils/validation';
 
 export default function ProductDetailPage({ products, cart, cartCount, onAddToCart }) {
@@ -83,7 +83,7 @@ export default function ProductDetailPage({ products, cart, cartCount, onAddToCa
         </Link>
 
         <div className="grid grid-cols-1 gap-8 rounded-2xl border border-slate-200 bg-white p-6 shadow-sm md:grid-cols-2 md:p-8">
-          <ProductPlaceholder image={product.image} category={product.category} size="lg" />
+          <ProductImage src={product.image} alt={product.name} size="lg" />
 
           <div className="flex flex-col justify-between">
             <div>

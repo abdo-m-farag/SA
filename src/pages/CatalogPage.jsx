@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import CustomerHeader from '../components/CustomerHeader';
-import ProductPlaceholder from '../components/ProductPlaceholder';
+import ProductImage from '../components/ProductImage';
 import { CATEGORIES } from '../data/mockData';
 import { formatEGP } from '../utils/validation';
 
@@ -58,7 +58,7 @@ export default function CatalogPage({ products, cartCount }) {
     <div className="min-h-screen bg-slate-50">
       <CustomerHeader cartCount={cartCount} />
 
-      <main className="mx-auto max-w-6xl px-4 py-8 sm:px-6">
+      <main className="mx-auto max-w-7xl px-4 py-8 sm:px-6">
         <div className="mb-8">
           <h1 className="text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">
             Gym Supplies Catalog
@@ -156,31 +156,31 @@ export default function CatalogPage({ products, cartCount }) {
             <p className="text-base font-semibold text-slate-800">No products found</p>
           </div>
         ) : (
-          <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4">
             {filteredProducts.map((product) => {
               const badge = getAvailabilityBadge(product.stock);
               return (
                 <Link
                   key={product.id}
                   to={`/product/${product.id}`}
-                  className="group flex flex-col rounded-2xl border border-slate-200 bg-white p-4 shadow-sm transition hover:-translate-y-0.5 hover:border-orange-300 hover:shadow-md"
+                  className="group flex h-full flex-col rounded-2xl border border-slate-200 bg-white p-4 shadow-sm transition hover:-translate-y-0.5 hover:border-orange-300 hover:shadow-md"
                 >
-                  <ProductPlaceholder image={product.image} category={product.category} />
+                  <ProductImage src={product.image} alt={product.name} size="md" />
 
                   <div className="mt-4 flex flex-1 flex-col justify-between gap-3">
                     <div>
                       <p className="text-xs font-medium text-slate-400">{product.category}</p>
-                      <h2 className="mt-1 text-base font-semibold text-slate-900 group-hover:text-orange-600">
+                      <h2 className="mt-1 line-clamp-2 min-h-[2.75rem] text-sm font-semibold leading-snug text-slate-900 group-hover:text-orange-600 sm:text-base">
                         {product.name}
                       </h2>
                     </div>
 
-                    <div className="flex items-center justify-between pt-2">
-                      <span className="text-base font-bold text-slate-900">
+                    <div className="flex items-center justify-between gap-2 border-t border-slate-100 pt-3">
+                      <span className="text-sm font-bold text-slate-900 sm:text-base">
                         {formatEGP(product.price)}
                       </span>
                       <span
-                        className={`rounded-full border px-2.5 py-0.5 text-xs font-semibold ${badge.className}`}
+                        className={`shrink-0 rounded-full border px-2.5 py-0.5 text-xs font-semibold ${badge.className}`}
                       >
                         {badge.label}
                       </span>
